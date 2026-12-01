@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Question | AI Career Mentor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            color: white;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #a5b4fc;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #334155;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #a78bfa);
+            transition: width 0.3s;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: #4338ca;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .question {
+            font-size: 24px;
+            line-height: 1.6;
+            margin: 25px 0;
+            color: #e0e7ff;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid #818cf8;
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .flash {
+            background: #7f1d1d;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tip {
+            margin-top: 15px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎤 Mock Interview</h1>
+        <p>Answer the question carefully and professionally</p>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar"
+             style="width: {{ (question_number / total_questions * 100)|int }}%">
+        </div>
+    </div>
+
+    <p style="text-align:center; margin-bottom:20px;">
+        Question {{ question_number }} of {{ total_questions }}
+    </p>
+
+    <div class="card">
+
+        <div class="info">
+            <span class="badge">🎯 {{ role }}</span>
+            <span class="badge">⚡ {{ difficulty }}</span>
+        </div>
+
+        <h3>Interview Question</h3>
+
+        <div class="question">
+            {{ question.question }}
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="answer">
+                <strong>Your Answer</strong>
+            </label>
+
+            <textarea
+                name="answer"
+                id="answer"
+                placeholder="Type your answer here... Explain your concepts and provide examples."
+                required
+            ></textarea>
+
+            <p class="tip">
+                💡 Tip: Explain your answer clearly and use examples wherever possible.
+            </p>
+
+            <button type="submit" class="btn">
+                {% if question_number == total_questions %}
+                    Finish Interview & View Results
+                {% else %}
+                    Submit Answer & Next Question →
+                {% endif %}
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

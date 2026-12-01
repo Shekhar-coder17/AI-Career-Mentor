@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Welcome Section -->
+
+    <div class="dashboard-welcome mb-4">
+
+        <div>
+            <h1>Welcome, {{ current_user.name }} 👋</h1>
+
+            <p>
+                Your AI-powered career development dashboard.
+            </p>
+        </div>
+
+        <a href="{{ url_for('profile') }}"
+           class="btn btn-light">
+
+            Edit Profile
+
+        </a>
+
+    </div>
+
+
+    <!-- Analytics Cards -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon purple">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <h6>Profile Completion</h6>
+
+                <h2>{{ profile_completion }}%</h2>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-primary"
+                         style="width: {{ profile_completion }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon green">
+                    <i class="bi bi-mortarboard"></i>
+                </div>
+
+                <h6>Skill Progress</h6>
+
+                <h2>{{ skill_percentage }}%</h2>
+
+                <div class="progress">
+
+                    <div class="progress-bar bg-success"
+                         style="width: {{ skill_percentage }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon orange">
+                    <i class="bi bi-lightbulb"></i>
+                </div>
+
+                <h6>Missing Skills</h6>
+
+                <h2>{{ missing_skills|length }}</h2>
+
+                <p class="text-muted small">
+                    Skills to learn
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="analytics-card">
+
+                <div class="analytics-icon blue">
+                    <i class="bi bi-journal-bookmark"></i>
+                </div>
+
+                <h6>Roadmap Phases</h6>
+
+                <h2>{{ roadmap_count }}</h2>
+
+                <p class="text-muted small">
+                    Personalized learning plan
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Career Prediction -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-7">
+
+            <div class="dashboard-card h-100">
+
+                <h4>
+                    <i class="bi bi-robot"></i>
+                    AI Career Prediction
+                </h4>
+
+                <p class="text-muted">
+                    Based on your profile, skills and interests.
+                </p>
+
+                <div class="predicted-career">
+
+                    <span>Recommended Career</span>
+
+                    <h2>{{ predicted_career }}</h2>
+
+                </div>
+
+                <a href="{{ url_for('career_prediction') }}"
+                   class="btn btn-primary mt-3">
+
+                    View Career Recommendations
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Target Career -->
+
+        <div class="col-lg-5">
+
+            <div class="dashboard-card h-100">
+
+                <h4>
+                    <i class="bi bi-bullseye"></i>
+                    Target Career
+                </h4>
+
+                <h3 class="text-primary mt-4">
+                    {{ target_career }}
+                </h3>
+
+                <p class="text-muted">
+                    Your selected career goal.
+                </p>
+
+                <a href="{{ url_for('skill_gap') }}"
+                   class="btn btn-outline-primary mt-2">
+
+                    Analyze Skill Gap
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Skill Progress Chart -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card">
+
+                <h4>Skill Development Overview</h4>
+
+                <canvas id="skillChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- Missing Skills -->
+
+        <div class="col-lg-6">
+
+            <div class="dashboard-card">
+
+                <h4>Skills to Improve</h4>
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+
+                        <div class="missing-skill-item">
+
+                            <i class="bi bi-arrow-right-circle"></i>
+
+                            {{ skill }}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="text-muted">
+                        No missing skills found.
+                        Complete your profile to get started.
+                    </p>
+
+                {% endif %}
+
+                <a href="{{ url_for('skill_gap') }}"
+                   class="btn btn-outline-primary mt-3">
+
+                    View Full Analysis
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="dashboard-card mb-4">
+
+        <h4 class="mb-4">Career Development Tools</h4>
+
+        <div class="row g-3">
+
+            <div class="col-md-6 col-lg-3">
+
+                <a href="{{ url_for('profile') }}"
+                   class="quick-action">
+
+                    <i class="bi bi-person-vcard"></i>
+
+                    <span>Student Profile</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <a href="{{ url_for('career_prediction') }}"
+                   class="quick-action">
+
+                    <i class="bi bi-robot"></i>
+
+                    <span>Career Prediction</span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <a href="{{ url_for('skill_gap') }}"
+                   class="quick-action">
+
+                    <i class="bi bi-bar-chart"></i>
+
+                    <span>Skill Gap Analyzer</span>
+
+                </a>
+
+            </div>
+
+            <!-- AI Mock Interview Card -->
+
+            <div class="feature-card">
+                <h3>🎤 AI Mock Interview</h3>
+
+                <p>
+                    Practice real-world interviews, answer career-related
+                    questions and evaluate your performance.
+                </p>
+
+                <a href="{{ url_for('mock_interview') }}" class="btn">
+                    Start Mock Interview
+                </a>
+            </div>
+
+            <div class="feature-card">
+
+                <h3>🚀 Career Intelligence AI</h3>
+
+                <p>
+                    Analyze your skills, discover suitable careers,
+                    identify skill gaps and generate a learning roadmap.
+                </p>
+
+                <a href="{{ url_for('career_intelligence') }}">
+                    <button>Explore Careers</button>
+                </a>
+
+            </div>
+
+            <div class="feature-card">
+                <h3>💼 My Job Applications</h3>
+
+                <p>
+                    Save jobs, manage applications and track
+                    your career opportunities.
+                </p>
+
+                <a href="{{ url_for('my_applications') }}" class="btn">
+                    My Applications
+                /a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🚀 Job & Internship Finder</h3>
+
+                <p>
+                    Discover job and internship opportunities
+                    based on your skills.
+                </p>
+
+                <a href="{{ url_for('job_recommendations') }}" class="btn">
+                    Find Jobs
+                </a>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏆 Skill Certification</h3>
+
+                <p>
+                    Test your technical skills, earn achievement
+                    badges and track your certificates.
+                </p>
+
+                <a href="{{ url_for('skill_certification') }}" class="btn">
+                    Start Skill Assessment
+                </a>
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <a href="{{ url_for('learning_roadmap') }}"
+                   class="quick-action">
+
+                    <i class="bi bi-journal-check"></i>
+
+                    <sp>Learning Roadmap</sp>
+
+                </a>
+
+                <a href="{{ url_for('chatbot') }}" class="quick-action">
+                    <span>🤖</span>
+                    <h3>AI Career Mentor</h3>
+                    <p>Chat with your AI career assistant</p>
+                </a>
+
+                <a href="{{ url_for('resume_analyzer') }}"
+                    class="quick-action">
+
+                    <span>📄</span>
+
+                    <h3>Resume Analyzer</h3>
+
+                    <p>Analyze your resume and identify missing skills.</p>
+
+                    </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const existingSkills = {{ existing_skills|length }};
+const missingSkills = {{ missing_skills|length }};
+
+const ctx = document.getElementById('skillChart');
+
+new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+            'Existing Skills',
+            'Missing Skills'
+        ],
+
+        datasets: [{
+
+            data: [
+                existingSkills,
+                missingSkills
+            ],
+
+            backgroundColor: [
+                '#16a34a',
+                '#f97316'
+            ],
+
+            borderWidth: 0
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                position: 'bottom'
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

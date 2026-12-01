@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | AI Career Mentor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #24304a;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #243b75;
+        }
+
+        .application-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .application-card h2 {
+            color: #3458db;
+        }
+
+        select, button {
+            padding: 10px;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+            margin-top: 8px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #3458db;
+            color: white;
+            border: none;
+        }
+
+        .delete {
+            background: #dc3545;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3458db;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            background: #e8f5e9;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 My Job Applications</h1>
+
+    <p>Manage and track your saved jobs and applications.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Total Applications: {{ applications|length }}</h2>
+
+    {% if applications %}
+
+        {% for app in applications %}
+
+        <div class="application-card">
+
+            <h2>{{ app["job_title"] }}</h2>
+
+            <p>
+                <strong>Company:</strong>
+                {{ app["company"] }}
+            </p>
+
+            <p>
+                <strong>Type:</strong>
+                {{ app["job_type"] }}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                {{ app["location"] }}
+            </p>
+
+            <p>
+                <strong>Skill Match:</strong>
+                {{ app["match_score"] }}%
+            </p>
+
+            <p>
+                <strong>Saved / Applied Date:</strong>
+                {{ app["applied_date"] }}
+            </p>
+
+            <p>
+                <strong>Current Status:</strong>
+                {{ app["status"] }}
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('update_application',
+                  application_id=app['id']) }}">
+
+                <label><strong>Update Status:</strong></label>
+
+                <select name="status" required>
+                    {% for status in [
+                        "Saved",
+                        "Applied",
+                        "Shortlisted",
+                        "Interview",
+                        "Rejected",
+                        "Selected"
+                    ] %}
+                        <option value="{{ status }}"
+                            {% if app["status"] == status %}
+                                selected
+                            {% endif %}>
+                            {{ status }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">
+                    Update Status
+                </button>
+
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('delete_application',
+                  application_id=app['id']) }}"
+                  onsubmit="return confirm('Delete this application?');">
+
+                <button type="submit" class="delete">
+                    Delete Application
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Saved Jobs Yet!</h3>
+            <p>Visit Job Recommendations and save your first job.</p>
+
+            <a href="{{ url_for('job_recommendations') }}">
+                Find Jobs
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

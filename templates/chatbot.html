@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="chatbot-container">
+
+    <div class="chatbot-header">
+
+        <div class="chatbot-avatar">
+            🤖
+        </div>
+
+        <div>
+            <h2>AI Career Mentor</h2>
+            <p>Your Personal AI Career Assistant</p>
+        </div>
+
+    </div>
+
+
+    <div id="chat-box" class="chat-box">
+
+        <div class="bot-message">
+
+            <strong>AI Mentor:</strong>
+
+            <p>
+                Hello {{ current_user.name }}!
+
+                I'm your AI Career Mentor.
+
+                Ask me about careers, skills, programming,
+                interviews, projects or learning roadmaps.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="chat-input-area">
+
+        <input
+            type="text"
+            id="message-input"
+            placeholder="Ask anything about your career..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+async function sendMessage() {
+
+    const input = document.getElementById("message-input");
+
+    const message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    const chatBox = document.getElementById("chat-box");
+
+    // User message
+    const userDiv = document.createElement("div");
+
+    userDiv.className = "user-message";
+
+    userDiv.innerHTML = "<strong>You:</strong>";
+
+    const userText = document.createElement("p");
+
+    userText.textContent = message;
+
+    userDiv.appendChild(userText);
+
+    chatBox.appendChild(userDiv);
+
+
+    input.value = "";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+
+    // Loading message
+    const loadingDiv = document.createElement("div");
+
+    loadingDiv.className = "bot-message";
+
+    loadingDiv.textContent = "AI Mentor is thinking...";
+
+    chatBox.appendChild(loadingDiv);
+
+
+    try {
+
+        const response = await fetch("/chatbot-response", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+
+        const data = await response.json();
+
+        loadingDiv.innerHTML = "";
+
+        const heading = document.createElement("strong");
+
+        heading.textContent = "AI Mentor:";
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = data.response;
+
+        loadingDiv.appendChild(heading);
+
+        loadingDiv.appendChild(paragraph);
+
+
+    } catch (error) {
+
+        loadingDiv.textContent =
+            "Something went wrong. Please try again.";
+
+    }
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+
+// Enter key support
+
+document.getElementById("message-input")
+    .addEventListener("keypress", function(event) {
+
+        if (event.key === "Enter") {
+
+            sendMessage();
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

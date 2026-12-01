@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="profile-header mb-4">
+        <h1>Student Profile 🎓</h1>
+
+        <p>
+            Tell us about your education, skills and career interests.
+        </p>
+    </div>
+
+
+    <div class="profile-card">
+
+        <form method="POST" action="{{ url_for('profile') }}">
+
+            <!-- Education -->
+
+            <h4 class="section-title">Academic Information</h4>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Degree</label>
+
+                    <select name="degree" class="form-select" required>
+
+                        <option value="">Select Degree</option>
+
+                        <option value="B.Tech"
+                        {% if profile and profile.degree == 'B.Tech' %}selected{% endif %}>
+                            B.Tech
+                        </option>
+
+                        <option value="B.E."
+                        {% if profile and profile.degree == 'B.E.' %}selected{% endif %}>
+                            B.E.
+                        </option>
+
+                        <option value="BCA"
+                        {% if profile and profile.degree == 'BCA' %}selected{% endif %}>
+                            BCA
+                        </option>
+
+                        <option value="MCA"
+                        {% if profile and profile.degree == 'MCA' %}selected{% endif %}>
+                            MCA
+                        </option>
+
+                        <option value="M.Tech"
+                        {% if profile and profile.degree == 'M.Tech' %}selected{% endif %}>
+                            M.Tech
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Branch</label>
+
+                    <select name="branch" class="form-select" required>
+
+                        <option value="">Select Branch</option>
+
+                        <option value="Computer Science"
+                        {% if profile and profile.branch == 'Computer Science' %}selected{% endif %}>
+                            Computer Science
+                        </option>
+
+                        <option value="Information Technology"
+                        {% if profile and profile.branch == 'Information Technology' %}selected{% endif %}>
+                            Information Technology
+                        </option>
+
+                        <option value="AI and Data Science"
+                        {% if profile and profile.branch == 'AI and Data Science' %}selected{% endif %}>
+                            AI and Data Science
+                        </option>
+
+                        <option value="Electronics"
+                        {% if profile and profile.branch == 'Electronics' %}selected{% endif %}>
+                            Electronics
+                        </option>
+
+                        <option value="Other"
+                        {% if profile and profile.branch == 'Other' %}selected{% endif %}>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">Current Semester</label>
+
+                    <select name="semester" class="form-select" required>
+
+                        <option value="">Select Semester</option>
+
+                        {% for i in range(1, 9) %}
+
+                        <option value="{{ i }}"
+                        {% if profile and profile.semester|string == i|string %}selected{% endif %}>
+                            Semester {{ i }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">CGPA</label>
+
+                    <input type="number"
+                           name="cgpa"
+                           class="form-control"
+                           min="0"
+                           max="10"
+                           step="0.01"
+                           value="{{ profile.cgpa if profile else '' }}"
+                           placeholder="e.g. 8.25"
+                           required>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Interests -->
+
+            <h4 class="section-title">Career Interests</h4>
+
+            <p class="text-muted">
+                Select the domains you are interested in.
+            </p>
+
+
+            <div class="row">
+
+                {% set interest_list = [
+                    'Artificial Intelligence',
+                    'Machine Learning',
+                    'Web Development',
+                    'Data Science',
+                    'Cybersecurity',
+                    'Cloud Computing',
+                    'App Development',
+                    'Software Engineering'
+                ] %}
+
+                {% for interest in interest_list %}
+
+                <div class="col-md-6 col-lg-4 mb-2">
+
+                    <div class="form-check interest-box">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="interests"
+                               value="{{ interest }}"
+                               id="interest{{ loop.index }}"
+                               {% if profile and interest in profile.interests %}checked{% endif %}>
+
+                        <label class="form-check-label"
+                               for="interest{{ loop.index }}">
+                            {{ interest }}
+                        </label>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Skills -->
+
+            <h4 class="section-title">Technical Skills</h4>
+
+            <p class="text-muted">
+                Select the technologies you already know.
+            </p>
+
+
+            <div class="row">
+
+                {% set skill_list = [
+                    'Python',
+                    'Java',
+                    'C++',
+                    'C',
+                    'HTML',
+                    'CSS',
+                    'JavaScript',
+                    'SQL',
+                    'Machine Learning',
+                    'Data Structures',
+                    'React',
+                    'Flask',
+                    'Git',
+                    'Data Analysis'
+                ] %}
+
+                {% for skill in skill_list %}
+
+                <div class="col-md-4 mb-2">
+
+                    <div class="form-check skill-box">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="skills"
+                               value="{{ skill }}"
+                               id="skill{{ loop.index }}"
+                               {% if profile and skill in profile.skills %}checked{% endif %}>
+
+                        <label class="form-check-label"
+                               for="skill{{ loop.index }}">
+                            {{ skill }}
+                        </label>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="mb-3 mt-3">
+
+                <label class="form-label">
+                    Overall Technical Skill Level
+                </label>
+
+                <select name="skill_level"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select Skill Level</option>
+
+                    <option value="Beginner"
+                    {% if profile and profile.skill_level == 'Beginner' %}selected{% endif %}>
+                        Beginner
+                    </option>
+
+                    <option value="Intermediate"
+                    {% if profile and profile.skill_level == 'Intermediate' %}selected{% endif %}>
+                        Intermediate
+                    </option>
+
+                    <option value="Advanced"
+                    {% if profile and profile.skill_level == 'Advanced' %}selected{% endif %}>
+                        Advanced
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Career Goal -->
+
+            <h4 class="section-title">Career Goals</h4>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">Your Career Goal</label>
+
+                <select name="career_goal"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select Career Goal</option>
+
+                    {% for goal in [
+                        'Software Developer',
+                        'AI Engineer',
+                        'Data Scientist',
+                        'Data Analyst',
+                        'Web Developer',
+                        'Cybersecurity Analyst',
+                        'Cloud Engineer',
+                        'Not Sure'
+                    ] %}
+
+                    <option value="{{ goal }}"
+                    {% if profile and profile.career_goal == goal %}selected{% endif %}>
+                        {{ goal }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Preferred Career Domain
+                </label>
+
+                <select name="preferred_domain"
+                        class="form-select"
+                        required>
+
+                    <option value="">Select Domain</option>
+
+                    {% for domain in [
+                        'Artificial Intelligence',
+                        'Web Development',
+                        'Data Science',
+                        'Cybersecurity',
+                        'Cloud Computing',
+                        'Software Development',
+                        'Mobile Development',
+                        'Not Sure'
+                    ] %}
+
+                    <option value="{{ domain }}"
+                    {% if profile and profile.preferred_domain == domain %}selected{% endif %}>
+                        {{ domain }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+                Save My Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

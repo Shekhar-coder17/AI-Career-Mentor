@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mock Interview</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            color: #4338ca;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #fafafa;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .start-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #6366f1;
+            text-decoration: none;
+        }
+
+        .info-box {
+            background: #eef2ff;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            color: #4338ca;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="icon">🎤</div>
+
+        <h1>AI Mock Interview</h1>
+
+        <p>
+            Practice your interview skills and prepare
+            for your dream career.
+        </p>
+    </div>
+
+    <div class="info-box">
+        <strong>📌 Instructions</strong>
+        <p>
+            Select your career role, interview type and difficulty.
+            Answer each question carefully to receive your
+            performance evaluation.
+        </p>
+    </div>
+
+    <form method="POST" action="{{ url_for('mock_interview') }}">
+
+        <div class="form-group">
+            <label for="role">🎯 Career Role</label>
+
+            <select name="role" id="role" required>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Web Developer">Web Developer</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="interview_type">📝 Interview Type</label>
+
+            <select name="interview_type" id="interview_type" required>
+                <option value="Mixed">Mixed Interview</option>
+                <option value="Technical">Technical Interview</option>
+                <option value="HR">HR Interview</option>
+                <option value="Behavioral">Behavioral Interview</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="difficulty">⚡ Difficulty Level</label>
+
+            <select name="difficulty" id="difficulty" required>
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="count">📊 Number of Questions</label>
+
+            <select name="count" id="count" required>
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+            </select>
+        </div>
+
+        <button type="submit" class="start-btn">
+            🚀 Start Interview
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

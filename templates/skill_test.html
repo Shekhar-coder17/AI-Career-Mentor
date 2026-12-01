@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Assessment Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+        }
+        .question-box {
+            margin: 20px 0;
+            padding: 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+        .option {
+            display: block;
+            margin: 12px 0;
+        }
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>{{ skill }} Skill Assessment</h1>
+    <p>Answer all questions and submit your test.</p>
+
+    <form method="POST" action="{{ url_for('submit_skill_test') }}">
+
+        {% for question in questions %}
+            {% set question_index = loop.index0 %}
+
+            <div class="question-box">
+                <h3>Q{{ loop.index }}. {{ question.question }}</h3>
+
+                {% for option in question.options %}
+                    <label class="option">
+                        <input
+                            type="radio"
+                            name="answer_{{ question_index }}"
+                            value="{{ option }}"
+                            required
+                        >
+                        {{ option }}
+                    </label>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+</div>
+
+</body>
+</html>

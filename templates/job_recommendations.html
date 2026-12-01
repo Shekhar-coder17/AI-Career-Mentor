@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendations | AI Career Mentor</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f6fc;
+            font-family: Arial, sans-serif;
+            color: #202b45;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #243b75;
+        }
+
+        .filter, .job-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 18px 0;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        select, button {
+            padding: 11px;
+            border-radius: 7px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #3458db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .job-card h2 {
+            margin-top: 0;
+            color: #243b75;
+        }
+
+        .match {
+            color: #13834a;
+            font-weight: bold;
+        }
+
+        .skills {
+            color: #53617b;
+            line-height: 1.8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #3458db;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>💼 Job & Internship Recommendations</h1>
+
+    <p>Discover opportunities based on your skills.</p>
+
+    <div class="filter">
+        <h3>Your Skills</h3>
+
+        {% if student_skills %}
+            <p>{{ student_skills | join(", ") }}</p>
+        {% else %}
+            <p>No skills found. Please update your Student Profile.</p>
+        {% endif %}
+
+        <form method="POST">
+            <label>Opportunity Type:</label>
+
+            <select name="job_type">
+                <option value="All"
+                    {% if job_type == "All" %}selected{% endif %}>
+                    All
+                </option>
+
+                <option value="Internship"
+                    {% if job_type == "Internship" %}selected{% endif %}>
+                    Internship
+                </option>
+
+                <option value="Full Time"
+                    {% if job_type == "Full Time" %}selected{% endif %}>
+                    Full Time
+                </option>
+            </select>
+
+            <button type="submit">Find Opportunities</button>
+        </form>
+    </div>
+
+    <h2>Recommended Opportunities</h2>
+
+    {% if jobs %}
+        {% for job in jobs %}
+        <div class="job-card">
+
+            <h2>{{ job.title }}</h2>
+
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Type:</strong> {{ job.type }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Experience:</strong> {{ job.experience }}</p>
+
+            <p>{{ job.description }}</p>
+
+            <p class="match">
+                Skill Match: {{ job.match_score }}%
+            </p>
+
+            <p class="skills">
+                <strong>Matched Skills:</strong>
+                {{ job.matched_skills | join(", ") if job.matched_skills else "None" }}
+            </p>
+
+            <p class="skills">
+                <strong>Missing Skills:</strong>
+                {{ job.missing_skills | join(", ") if job.missing_skills else "None" }}
+            </p>
+
+            <form method="POST" action="{{ url_for('save_job') }}">
+                <input type="hidden" name="job_title"
+                    value="{{ job.title }}">
+
+                <input type="hidden" name="company"
+                    value="{{ job.company }}">
+
+                <button type="submit">
+                    ⭐ Save This Job
+                </button>
+            </form>
+
+            <p class="skills">
+                <strong>Required Skills:</strong>
+                {{ job.skills | join(", ") }}
+            </p>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            No opportunities found.
+        </div>
+    {% endif %}
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+</body>
+</html>

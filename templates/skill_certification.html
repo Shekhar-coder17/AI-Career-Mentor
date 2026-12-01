@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Certification</title>
+    <style>
+        body { font-family: Arial; background:#f3f6fc; padding:30px; color:#263451; }
+        .container { max-width:1000px; margin:auto; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+        .card { background:white; padding:25px; border-radius:14px; box-shadow:0 3px 12px #0001; }
+        h1 { color:#243b75; }
+        .btn { display:inline-block; padding:11px 17px; background:#3458db; color:white; text-decoration:none; border-radius:7px; }
+        .links { margin:20px 0; }
+        .links a { margin-right:15px; color:#3458db; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>🏆 Skill Certification Center</h1>
+    <p>Test your skills, earn badges and unlock certificates.</p>
+
+    <div class="links">
+        <a href="{{ url_for('skill_achievements') }}">My Achievements & Certificates</a>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <h2>Choose Your Skill</h2>
+
+    <div class="grid">
+        {% for skill in skills %}
+        <div class="card">
+            <h2>{{ skill }}</h2>
+            <p>5 Multiple Choice Questions</p>
+            <p>Passing Score: 60%</p>
+
+            <a class="btn"
+               href="{{ url_for('start_skill_test', skill=skill) }}">
+                Start Assessment
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>

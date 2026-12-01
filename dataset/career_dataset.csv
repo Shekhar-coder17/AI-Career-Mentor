@@ -1,0 +1,21 @@
+python,sql,machine_learning,data_analysis,html,css,javascript,java,cybersecurity,cloud,communication,problem_solving,career
+1,1,1,1,0,0,0,0,0,0,1,1,Data Scientist
+1,1,1,1,0,0,0,0,0,0,1,1,AI Engineer
+1,1,1,1,0,0,0,0,0,0,0,1,Machine Learning Engineer
+1,1,0,1,0,0,0,0,0,0,1,1,Data Analyst
+1,1,0,1,0,0,0,0,0,0,1,0,Data Analyst
+0,0,0,0,1,1,1,0,0,0,1,1,Web Developer
+0,0,0,0,1,1,1,0,0,0,0,1,Frontend Developer
+1,1,0,0,1,1,1,0,0,0,1,1,Full Stack Developer
+0,1,0,0,0,0,0,1,0,0,1,1,Software Developer
+1,1,0,0,0,0,0,1,0,0,0,1,Software Engineer
+0,0,0,0,0,0,0,0,1,0,1,1,Cybersecurity Analyst
+0,0,0,0,0,0,0,0,1,0,0,1,Security Engineer
+1,1,0,0,0,0,0,0,0,1,1,1,Cloud Engineer
+1,1,0,0,0,0,0,0,0,1,0,1,DevOps Engineer
+0,1,0,1,0,0,0,0,0,0,1,1,Database Administrator
+1,1,1,1,0,0,0,0,0,0,1,1,AI Engineer
+1,1,1,1,0,0,0,0,0,0,0,1,Data Scientist
+0,0,0,0,1,1,1,0,0,0,1,1,Web Developer
+0,0,0,0,0,0,0,1,0,0,1,1,Software Developer
+0,0,0,0,0,0,0,0,1,0,1,1,Cybersecurity Analyst

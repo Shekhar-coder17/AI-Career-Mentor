@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="roadmap-header mb-5">
+
+        <h1>Personalized Learning Roadmap</h1>
+
+        <p>Career Goal: {{ target_career }}</p>
+
+        <p>
+            Follow this step-by-step plan to develop
+            the skills required for your career.
+        </p>
+
+    </div>
+
+
+    <!-- Roadmap Phases -->
+
+    <div class="roadmap-container">
+
+        {% for phase in roadmap %}
+
+        <div class="roadmap-card mb-4">
+
+            <div class="roadmap-card-header">
+
+                <div>
+                    <span class="phase-number">
+                        Phase {{ phase.phase }}
+                    </span>
+
+                    <h3 class="mt-2">
+                        {{ phase.title }}
+                    </h3>
+                </div>
+
+                <span class="duration-badge">
+                    {{ phase.duration }}
+                </span>
+
+            </div>
+
+
+            <!-- Skills -->
+
+            <h5 class="mt-4">
+                Skills to Develop
+            </h5>
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                {% for skill in phase.skills %}
+
+                    <span class="badge bg-primary p-2">
+                        {{ skill }}
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Tasks -->
+
+            <h5>Learning Activities</h5>
+
+            <div class="roadmap-tasks">
+
+                {% for task in phase.tasks %}
+
+                    <div class="roadmap-task">
+
+                        <span class="task-icon">✓</span>
+
+                        <span>{{ task }}</span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Resources -->
+
+            <h5 class="mt-4">
+                Recommended Learning Resources
+            </h5>
+
+            <ul>
+
+                {% for skill in phase.skills %}
+
+                    <li>
+                        {{ skill }}:
+                        {{ learning_resources.get(skill, skill + " Tutorial") }}
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- Buttons -->
+
+    <div class="text-center mt-5">
+
+        <a href="{{ url_for('skill_gap') }}"
+           class="btn btn-outline-primary me-2">
+
+            Back to Skill Gap Analysis
+
+        </a>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-primary">
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

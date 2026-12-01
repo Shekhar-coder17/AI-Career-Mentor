@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result</title>
+    <style>
+        body { font-family:Arial; background:#f3f6fc; padding:25px; color:#263451; }
+        .container { max-width:850px; margin:auto; }
+        .card { background:white; padding:25px; border-radius:13px; margin:18px 0; box-shadow:0 3px 12px #0001; }
+        .score { font-size:38px; color:#3458db; font-weight:bold; }
+        .correct { color:green; }
+        .wrong { color:#dc3545; }
+        .btn { display:inline-block; background:#3458db; color:white; padding:12px 18px; text-decoration:none; border-radius:7px; margin:5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="card">
+        <h1>🏆 Assessment Result</h1>
+        <h2>{{ result.skill }}</h2>
+
+        <div class="score">{{ result.score }}%</div>
+
+        <p>Correct Answers: {{ result.correct }} / {{ result.total }}</p>
+        <p>Wrong Answers: {{ result.wrong }}</p>
+        <p>Badge: <strong>{{ result.badge }}</strong></p>
+
+        {% if result.passed %}
+            <h2 class="correct">🎉 Congratulations! You Passed!</h2>
+            <p>Your skill certificate has been issued.</p>
+
+            {% if certificate_code %}
+                <p><strong>Certificate Code:</strong> {{ certificate_code }}</p>
+            {% endif %}
+        {% else %}
+            <h2 class="wrong">Keep Practicing!</h2>
+            <p>You need at least 60% to earn a certificate.</p>
+        {% endif %}
+    </div>
+
+    {% if certificate_code %}
+        <div class="certificate-section">
+            <h2>🏆 Congratulations!</h2>
+
+            <p>Your certificate is ready.</p>
+
+            <p>
+                Certificate ID:
+                <strong>{{ certificate_code }}</strong>
+            </p>
+
+            <a href="{{ url_for('download_certificate', certificate_code=certificate_code) }}"
+                class="btn">
+                📥 Download Certificate PDF
+            </a>
+        </div>
+    {% endif %}
+
+
+    <h2>Answer Review</h2>
+
+    {% for item in result.results %}
+    <div class="card">
+
+        <h3>{{ loop.index }}. {{ item.question }}</h3>
+
+        <p>Your Answer: {{ item.your_answer }}</p>
+        <p>Correct Answer: {{ item.correct_answer }}</p>
+
+        {% if item.is_correct %}
+            <strong class="correct">Correct Answer ✓</strong>
+        {% else %}
+            <strong class="wrong">Incorrect Answer ✗</strong>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <a class="btn" href="{{ url_for('skill_certification') }}">Try Another Skill</a>
+    <a class="btn" href="{{ url_for('skill_achievements') }}">My Achievements</a>
+
+</div>
+</body>
+</html>

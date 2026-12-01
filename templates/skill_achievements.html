@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Skill Achievements</title>
+    <style>
+        body { font-family:Arial; background:#f3f6fc; padding:25px; color:#263451; }
+        .container { max-width:1000px; margin:auto; }
+        .card { background:white; padding:20px; border-radius:12px; margin:15px 0; box-shadow:0 3px 12px #0001; }
+        table { width:100%; border-collapse:collapse; background:white; }
+        th,td { padding:12px; text-align:left; border-bottom:1px solid #ddd; }
+        th { background:#e8edff; }
+        .code { color:#3458db; font-weight:bold; }
+        .btn { display:inline-block; padding:11px 16px; background:#3458db; color:white; text-decoration:none; border-radius:7px; }
+        .table-wrap { overflow-x:auto; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>🏆 My Skill Achievements</h1>
+
+    <a class="btn" href="{{ url_for('skill_certification') }}">Take New Assessment</a>
+    <a class="btn" href="{{ url_for('dashboard') }}">Dashboard</a>
+
+    <h2>My Certificates</h2>
+
+    {% if certificates %}
+        {% for cert in certificates %}
+        <div class="card">
+            <h3>🏅 {{ cert["skill"] }} Certificate</h3>
+            <p>Badge: {{ cert["badge"] }}</p>
+            <p>Score: {{ cert["score"] }}%</p>
+            <p>Certificate ID:
+                <span class="code">{{ cert["certificate_code"] }}</span>
+            </p>
+            <p>Issue Date: {{ cert["issue_date"] }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            No certificates earned yet. Complete an assessment with at least 60%.
+        </div>
+    {% endif %}
+
+    <h2>Assessment History</h2>
+
+    {% if history %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Skill</th>
+                <th>Score</th>
+                <th>Correct</th>
+                <th>Badge</th>
+                <th>Result</th>
+                <th>Date</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item["skill"] }}</td>
+                <td>{{ item["score"] }}%</td>
+                <td>{{ item["correct_answers"] }}/{{ item["total_questions"] }}</td>
+                <td>{{ item["badge"] }}</td>
+                <td>{{ "Passed" if item["passed"] else "Failed" }}</td>
+                <td>{{ item["assessment_date"] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <div class="card">No assessment history available.</div>
+    {% endif %}
+
+</div>
+</body>
+</html>
