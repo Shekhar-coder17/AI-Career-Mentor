@@ -14,3 +14,5 @@ static/certificates/
 .idea/
 .DS_Store
 Thumbs.db
+
+database_backup.py
